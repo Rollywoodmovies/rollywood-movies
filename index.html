@@ -9,6 +9,117 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{
+<!-- ROLLYWOOD MOVIES TOP SECTION -->
+<header class="rm-header">
+  <div class="rm-brand">
+    <div class="rm-logo">RM</div>
+    <div>
+      <h1>ROLLYWOOD <span>MOVIES</span></h1>
+      <p>Watch • Download • Enjoy</p>
+    </div>
+  </div>
+
+  <div class="rm-actions">
+    <button aria-label="Search">⌕</button>
+    <button aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="rm-code-section">
+  <form class="rm-code-form" onsubmit="return false;">
+    <span>❮❯</span>
+    <input type="text" placeholder="Enter Code Here..." />
+    <button type="submit">▶ Go</button>
+  </form>
+  <p>★ Enter the code to unlock movies ★</p>
+</section>
+
+<style>
+.rm-header {
+  background:#080808;
+  color:white;
+  padding:20px 15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.rm-brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.rm-logo {
+  background:white;
+  color:#e00000;
+  border-radius:50%;
+  padding:15px;
+  font-size:22px;
+  font-weight:bold;
+}
+.rm-brand h1 {
+  font-size:19px;
+  margin:0;
+}
+.rm-brand h1 span {
+  color:red;
+}
+.rm-brand p {
+  margin:5px 0 0;
+  font-style:italic;
+  font-size:12px;
+}
+.rm-actions button {
+  background:#e00000;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px;
+  font-size:22px;
+}
+.rm-code-section {
+  background:#111;
+  padding:20px 12px;
+  text-align:center;
+}
+.rm-code-form {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:2px solid red;
+  border-radius:18px;
+  padding:7px;
+  box-shadow:0 0 15px red;
+}
+.rm-code-form span {
+  color:white;
+  padding:5px;
+}
+.rm-code-form input {
+  min-width:0;
+  flex:1;
+  background:#222;
+  color:white;
+  border:1px solid #555;
+  border-radius:12px;
+  padding:14px 8px;
+  font-size:14px;
+}
+.rm-code-form button {
+  background:red;
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:14px;
+  font-weight:bold;
+}
+.rm-code-section p {
+  color:white;
+  font-weight:bold;
+  margin:15px 0 0;
+}
+</style>
+
  background:#0d0d0f;color:white;
  font-family:Arial,sans-serif;
  padding-bottom:90px
