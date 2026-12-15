@@ -1,113 +1,70 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ROLLWOOD MOVIES</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#111;color:white;font-family:Arial}
-header{background:#050505;padding:20px;border-bottom:3px solid red}
-.logo{font-size:25px;font-weight:bold;color:red}
-.logo span{color:white}
-nav{margin-top:18px}
-nav a{color:white;text-decoration:none;margin-right:18px}
-.hero{padding:30px 15px;background:linear-gradient(120deg,#650000,#111)}
-.hero h1{font-size:27px}
-input{width:100%;padding:14px;border:0;border-radius:5px}
-h2{border-left:4px solid red;margin:22px 12px;padding-left:10px}
-.categories{display:flex;gap:8px;overflow:auto;padding:10px}
-button{background:#333;color:white;border:0;padding:12px;border-radius:5px}
-.movies{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.movie{background:#222;border-radius:7px;overflow:hidden}
-.poster{height:170px;background:linear-gradient(140deg,#900,#111);display:grid;place-items:center;font-size:35px;font-weight:bold}
-.movie h3{font-size:15px;margin:10px}
-.movie p{color:#bbb;font-size:12px;margin:10px}
-.actions{display:flex;gap:5px;padding:8px}
-.actions a{background:red;color:white;text-decoration:none;text-align:center;padding:10px 3px;font-size:11px;flex:1;border-radius:4px}
-footer{text-align:center;background:#050505;padding:25px;color:#aaa}
-.ad{margin:20px;padding:25px;text-align:center;background:#222;color:#aaa}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">ROLLWOOD <span>MOVIES</span></div>
-<nav>
-<a href="#">Home</a>
-<a href="#movies">Movies</a>
-<a href="#categories">Categories</a>
-</nav>
-</header>
+<!-- FOOTER -->
+<footer class="footer">
 
-<section class="hero">
-<h1>WELCOME TO ROLLWOOD MOVIES</h1>
-<p>Watch and discover your favourite movies.</p>
-<input id="search" placeholder="Search movies..." oninput="searchMovies()">
-</section>
+  <div class="footer-logo">
+    <span>Rollywood</span>movies
+  </div>
 
-<h2 id="categories">Categories</h2>
-<div class="categories">
-<button onclick="filter('All')">All</button>
-<button onclick="filter('Action')">Action</button>
-<button onclick="filter('Drama')">Drama</button>
-<button onclick="filter('Comedy')">Comedy</button>
-<button onclick="filter('Romance')">Romance</button>
-</div>
+  <p class="footer-description">
+    Filime n'amaseries yasobanuwe mu Kinyarwanda
+    n'abasobanuzi ukunda. Reba kubuntu kuri telefoni,
+    mudasobwa cyangwa TV.
+  </p>
 
-<h2 id="movies">Latest Movies</h2>
-<div class="movies">
+  <!-- SOCIAL MEDIA -->
+  <div class="social-links">
 
-<div class="movie" data-cat="Drama">
-<div class="poster">RM</div>
-<h3>Movie Title 1</h3>
-<p>Drama | 2026</p>
-<div class="actions"><a href="#">WATCH</a><a href="#">DOWNLOAD</a></div>
-</div>
+    <a href="#" aria-label="Facebook">f</a>
+    <a href="#" aria-label="X">♥</a>
+    <a href="#" aria-label="Instagram">◎</a>
+    <a href="#" aria-label="YouTube">▶</a>
+    <a href="#" aria-label="TikTok">♪</a>
+    <a href="https://wa.me/" aria-label="WhatsApp">☏</a>
 
-<div class="movie" data-cat="Action">
-<div class="poster">RM</div>
-<h3>Movie Title 2</h3>
-<p>Action | 2026</p>
-<div class="actions"><a href="#">WATCH</a><a href="#">DOWNLOAD</a></div>
-</div>
+  </div>
 
-<div class="movie" data-cat="Comedy">
-<div class="poster">RM</div>
-<h3>Movie Title 3</h3>
-<p>Comedy | 2026</p>
-<div class="actions"><a href="#">WATCH</a><a href="#">DOWNLOAD</a></div>
-</div>
+  <hr class="footer-line">
 
-<div class="movie" data-cat="Romance">
-<div class="poster">RM</div>
-<h3>Movie Title 4</h3>
-<p>Romance | 2026</p>
-<div class="actions"><a href="#">WATCH</a><a href="#">DOWNLOAD</a></div>
-</div>
+  <!-- AHO KUJYA -->
+  <div class="footer-heading" onclick="toggleFooter()">
+    AHO KUJYA
+    <span id="footerArrow">⌃</span>
+  </div>
 
-</div>
+  <div class="footer-menu" id="footerMenu">
 
-<div class="ad">ADVERTISEMENT</div>
+    <a href="#movies">Filime nshya</a>
 
-<footer>
-<h3>ROLLWOOD MOVIES</h3>
-<p>Watch and discover movies online.</p>
-<p>© 2026 ROLLWOOD MOVIES</p>
+    <a href="#movies">Izikunzwe</a>
+
+    <a href="#series">Series</a>
+
+    <a href="#movies">Agasobanuye Box</a>
+
+    <a href="#movies">Agasobanuye Films</a>
+
+    <a href="#translators">Abasobanuzi</a>
+
+    <a href="#">Ibindi</a>
+
+  </div>
+
 </footer>
 
+<!-- WHATSAPP -->
+<a href="https://wa.me/"
+class="whatsapp"
+target="_blank">☏</a>
+
 <script>
-function searchMovies(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.movie').forEach(m=>{
-m.style.display=m.innerText.toLowerCase().includes(q)?'block':'none';
-});
-}
-function filter(c){
-document.querySelectorAll('.movie').forEach(m=>{
-m.style.display=(c==='All'||m.dataset.cat===c)?'block':'none';
-});
+function toggleFooter() {
+  const menu = document.getElementById("footerMenu");
+  const arrow = document.getElementById("footerArrow");
+
+  menu.classList.toggle("hidden");
+
+  arrow.textContent =
+    menu.classList.contains("hidden") ? "⌄" : "⌃";
 }
 </script>
-</body>
-</html>
