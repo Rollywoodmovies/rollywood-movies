@@ -1,70 +1,398 @@
 
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROLLWOOD MOVIES</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#0d0d0f;color:white;
+ font-family:Arial,sans-serif;
+ padding-bottom:90px
+}
+a{text-decoration:none;color:inherit}
+
+/* HEADER */
+.header{
+ height:100px;padding:15px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ background:#0d0d0f;
+ border-bottom:1px solid #292929;
+ position:sticky;top:0;z-index:50
+}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:#f23550}
+.header-right{display:flex;gap:8px;align-items:center}
+.search-btn{
+ width:58px;height:58px;border-radius:18px;
+ background:#201e22;border:1px solid #39363b;
+ color:white;font-size:29px
+}
+.vip-btn{
+ background:#ffd21c;color:#111;
+ border:0;border-radius:35px;
+ padding:18px 15px;font-size:16px;
+ font-weight:bold
+}
+.search-area{display:none;padding:12px 15px}
+.search-area input{
+ width:100%;padding:15px;border-radius:10px;
+ background:#222;color:white;border:1px solid #444
+}
+
+/* SECTIONS */
+.section{padding:15px;margin-top:15px}
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:30px
+}
+.heading h2{
+ font-size:24px;border-left:8px solid #f23550;
+ padding-left:8px
+}
+.see-all{color:#f23550;font-weight:bold}
+
+/* MOVIES */
+.movie-list{
+ display:flex;gap:12px;overflow-x:auto;
+ scrollbar-width:none;padding-bottom:15px
+}
+.movie-list::-webkit-scrollbar{display:none}
+.movie-card{min-width:46%;max-width:46%}
+.movie-card img{
+ width:100%;height:280px;object-fit:cover;
+ border-radius:15px;background:#211f24
+}
+.movie-card h3{font-size:18px;margin-top:15px}
+.movie-card p{color:#999;margin-top:10px}
+.voice{margin-top:13px;color:#ccc;font-weight:bold}
+.voice span{color:#f23550}
+
+/* MOVIE DETAILS */
+.details{
+ background:#19191e;border-radius:12px;
+ padding:12px;margin-top:12px
+}
+.details a{
+ display:inline-block;padding:10px 13px;
+ border-radius:7px;margin:5px 2px;
+ font-size:14px;font-weight:bold
+}
+.watch{background:#f23550;color:white}
+.download{background:#ffd21c;color:#111}
+
+/* CATEGORIES */
+.category{margin-top:70px}
+.people-list{
+ display:flex;gap:15px;overflow-x:auto;
+ scrollbar-width:none
+}
+.person{min-width:110px;text-align:center}
+.person img{
+ width:100px;height:100px;object-fit:cover;
+ border-radius:50%;border:3px solid #f23550
+}
+.person h3{font-size:15px;margin-top:10px}
+
+/* WHATSAPP */
+.whatsapp{
+ position:fixed;right:25px;bottom:115px;
+ width:68px;height:68px;border-radius:50%;
+ background:#101c17;border:2px solid #168b53;
+ color:#25d366;font-size:32px;
+ display:flex;align-items:center;
+ justify-content:center;z-index:60
+}
+
+/* FOOTER */
+.footer{
+ padding:35px 20px 110px;background:#0d0d0f;
+ color:#c4c4cc;margin-top:70px
+}
+.footer-logo{font-size:29px;font-weight:900;margin-bottom:25px}
+.footer-logo span{color:#f23550}
+.description{
+ font-size:18px;line-height:1.8;
+ color:#aaa;margin-bottom:30px
+}
+.social{
+ display:flex;gap:7px;flex-wrap:wrap;
+ margin-bottom:45px
+}
+.social a{
+ width:58px;height:58px;border-radius:50%;
+ border:1px solid #393939;background:#19191e;
+ display:flex;align-items:center;
+ justify-content:center;font-size:23px
+}
+.footer hr{border:0;border-top:1px solid #292929}
+.footer-heading{
+ display:flex;justify-content:space-between;
+ padding:35px 0;font-weight:bold;
+ font-size:21px;letter-spacing:2px;
+ cursor:pointer;color:white
+}
+.footer-menu a{
+ display:block;color:#c4c4cc;
+ font-size:20px;margin-bottom:38px
+}
+.footer-menu.hidden{display:none}
+
+/* BOTTOM NAVIGATION */
+.bottom-menu{
+ position:fixed;bottom:0;left:0;width:100%;
+ height:88px;background:rgba(12,12,15,.98);
+ border-top:1px solid #333;
+ display:flex;justify-content:space-around;
+ align-items:center;z-index:70
+}
+.nav-item{
+ flex:1;text-align:center;
+ color:#9696a2;font-size:12px;
+ font-weight:bold
+}
+.nav-item .symbol{
+ display:block;font-size:27px;margin-bottom:6px
+}
+.nav-item.active{color:#f23550}
+
+/* MOBILE AND DESKTOP */
+@media(min-width:700px){
+ .movie-card{min-width:210px;max-width:210px}
+ .section,.footer{padding-left:35px;padding-right:35px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+ <div class="logo"><span>ROLLWOOD</span> MOVIES</div>
+
+ <div class="header-right">
+  <button class="search-btn" onclick="toggleSearch()">⌕</button>
+  <button class="vip-btn" onclick="vipMessage()">Gura VIP</button>
+ </div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-area" id="searchArea">
+ <input id="searchInput" type="text"
+ placeholder="Shakisha filime..."
+ oninput="searchMovies()">
+</div>
+
+<!-- FILIME NSHYA -->
+<section class="section" id="home">
+ <div class="heading">
+  <h2>Filime nshya</h2>
+  <a href="#movies" class="see-all">Reba zose →</a>
+ </div>
+
+ <div class="movie-list" id="movies">
+
+  <!-- DRISHYAM -->
+  <div class="movie-card">
+   <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500"
+   alt="Drishyam">
+   <h3>Drishyam (2015)</h3>
+   <p>2015 • Drama • Thriller</p>
+   <div class="voice"><span>🎙</span> Siniva</div>
+   <div class="details">
+    <a href="#" class="watch">▶ WATCH</a>
+    <a href="#" class="download">⬇ DOWNLOAD</a>
+   </div>
+  </div>
+
+  <!-- MOVIE 2 -->
+  <div class="movie-card">
+   <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500"
+   alt="Movie">
+   <h3>Shootout at Wadala</h3>
+   <p>2013 • Action</p>
+   <div class="voice"><span>🎙</span> Siniva</div>
+   <div class="details">
+    <a href="#" class="watch">▶ WATCH</a>
+    <a href="#" class="download">⬇ DOWNLOAD</a>
+   </div>
+  </div>
+
+  <!-- MOVIE 3 -->
+  <div class="movie-card">
+   <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500"
+   alt="Movie">
+   <h3>New Action Movie</h3>
+   <p>2025 • Action</p>
+   <div class="voice"><span>🎙</span> Mungeli</div>
+   <div class="details">
+    <a href="#" class="watch">▶ WATCH</a>
+    <a href="#" class="download">⬇ DOWNLOAD</a>
+   </div>
+  </div>
+
+  <!-- MOVIE 4 -->
+  <div class="movie-card">
+   <img src="https://images.unsplash.com/photo-1440404653325-a6d4e6c6a7d6?w=500"
+   alt="Movie">
+   <h3>New Drama Movie</h3>
+   <p>2025 • Drama</p>
+   <div class="voice"><span>🎙</span> Siniva</div>
+   <div class="details">
+    <a href="#" class="watch">▶ WATCH</a>
+    <a href="#" class="download">⬇ DOWNLOAD</a>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- SERIES -->
+<section class="section category" id="series">
+ <div class="heading">
+  <h2>Series nshya</h2>
+  <a href="#series" class="see-all">Reba zose →</a>
+ </div>
+ <div class="movie-list">
+  <div class="movie-card">
+   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="Series">
+   <h3>Series nshya</h3>
+   <p>Series • Drama</p>
+  </div>
+ </div>
+</section>
+
+<!-- ABASOBANUZI -->
+<section class="section category" id="translators">
+ <div class="heading">
+  <h2>Abasobanuzi</h2>
+ </div>
+
+ <div class="people-list">
+  <div class="person">
+   <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300" alt="Mungeli">
+   <h3>Mungeli</h3>
+  </div>
+
+  <div class="person">
+   <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300" alt="Siniva">
+   <h3>Siniva</h3>
+  </div>
+
+  <div class="person">
+   <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" alt="Umusobanuzi">
+   <h3>Abandi</h3>
+  </div>
+ </div>
+</section>
+
 <!-- FOOTER -->
-<footer class="footer">
+<footer class="footer" id="footer">
 
-  <div class="footer-logo">
-    <span>Rollywood</span>movies
-  </div>
+ <div class="footer-logo"><span>ROLLWOOD</span> MOVIES</div>
 
-  <p class="footer-description">
-    Filime n'amaseries yasobanuwe mu Kinyarwanda
-    n'abasobanuzi ukunda. Reba kubuntu kuri telefoni,
-    mudasobwa cyangwa TV.
-  </p>
+ <p class="description">
+  Filime n'amaseries yasobanuwe mu Kinyarwanda
+  n'abasobanuzi ukunda. Reba kubuntu kuri telefoni,
+  mudasobwa cyangwa TV.
+ </p>
 
-  <!-- SOCIAL MEDIA -->
-  <div class="social-links">
+ <div class="social">
+  <a href="#">f</a>
+  <a href="#">♥</a>
+  <a href="#">◎</a>
+  <a href="#">▶</a>
+  <a href="#">♪</a>
+  <a href="https://wa.me/">☏</a>
+ </div>
 
-    <a href="#" aria-label="Facebook">f</a>
-    <a href="#" aria-label="X">♥</a>
-    <a href="#" aria-label="Instagram">◎</a>
-    <a href="#" aria-label="YouTube">▶</a>
-    <a href="#" aria-label="TikTok">♪</a>
-    <a href="https://wa.me/" aria-label="WhatsApp">☏</a>
+ <hr>
 
-  </div>
+ <div class="footer-heading" onclick="toggleFooter()">
+  AHO KUJYA
+  <span id="footerArrow">⌃</span>
+ </div>
 
-  <hr class="footer-line">
-
-  <!-- AHO KUJYA -->
-  <div class="footer-heading" onclick="toggleFooter()">
-    AHO KUJYA
-    <span id="footerArrow">⌃</span>
-  </div>
-
-  <div class="footer-menu" id="footerMenu">
-
-    <a href="#movies">Filime nshya</a>
-
-    <a href="#movies">Izikunzwe</a>
-
-    <a href="#series">Series</a>
-
-    <a href="#movies">Agasobanuye Box</a>
-
-    <a href="#movies">Agasobanuye Films</a>
-
-    <a href="#translators">Abasobanuzi</a>
-
-    <a href="#">Ibindi</a>
-
-  </div>
+ <div class="footer-menu" id="footerMenu">
+  <a href="#home">Filime nshya</a>
+  <a href="#movies">Izikunzwe</a>
+  <a href="#series">Series</a>
+  <a href="#movies">Agasobanuye Box</a>
+  <a href="#movies">Agasobanuye Films</a>
+  <a href="#translators">Abasobanuzi</a>
+  <a href="#footer">Ibindi</a>
+ </div>
 
 </footer>
 
 <!-- WHATSAPP -->
-<a href="https://wa.me/"
-class="whatsapp"
-target="_blank">☏</a>
+<a href="https://wa.me/" class="whatsapp" target="_blank">☏</a>
+
+<!-- BOTTOM MENU -->
+<nav class="bottom-menu">
+ <a href="#home" class="nav-item active">
+  <span class="symbol">⌂</span>Ahabanza
+ </a>
+
+ <a href="#movies" class="nav-item">
+  <span class="symbol">▦</span>Filime
+ </a>
+
+ <a href="#series" class="nav-item">
+  <span class="symbol">▣</span>Series
+ </a>
+
+ <a href="#translators" class="nav-item">
+  <span class="symbol">♟</span>Abasobanuzi
+ </a>
+
+ <a href="#footer" class="nav-item">
+  <span class="symbol">•••</span>Ibindi
+ </a>
+</nav>
 
 <script>
-function toggleFooter() {
-  const menu = document.getElementById("footerMenu");
-  const arrow = document.getElementById("footerArrow");
-
-  menu.classList.toggle("hidden");
-
-  arrow.textContent =
-    menu.classList.contains("hidden") ? "⌄" : "⌃";
+// SEARCH
+function toggleSearch(){
+ const box=document.getElementById("searchArea");
+ box.style.display=box.style.display==="block"?"none":"block";
 }
+
+// SEARCH MOVIES
+function searchMovies(){
+ const value=document.getElementById("searchInput").value.toLowerCase();
+ document.querySelectorAll(".movie-card").forEach(card=>{
+  card.style.display=card.textContent.toLowerCase().includes(value)?"":"none";
+ });
+}
+
+// VIP
+function vipMessage(){
+ alert("Murakaza neza! Serivisi ya VIP irategurwa.");
+}
+
+// FOOTER
+function toggleFooter(){
+ const menu=document.getElementById("footerMenu");
+ const arrow=document.getElementById("footerArrow");
+ menu.classList.toggle("hidden");
+ arrow.textContent=menu.classList.contains("hidden")?"⌄":"⌃";
+}
+
+// BOTTOM MENU
+document.querySelectorAll(".nav-item").forEach(item=>{
+ item.addEventListener("click",()=>{
+  document.querySelectorAll(".nav-item").forEach(link=>{
+   link.classList.remove("active");
+  });
+  item.classList.add("active");
+ });
+});
 </script>
+
+</body>
+</html>
